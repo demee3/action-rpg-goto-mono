@@ -1,4 +1,12 @@
-# Godot 4+ specific ignores
+# Godot-specific ignores
 .godot/
-/android/
-/assets/
+.mono/
+bin/
+assets/
+obj/
+*.csproj.old
+*.sln.old
+
+# Windows-specific
+Thumbs.db
+desktop.ini
