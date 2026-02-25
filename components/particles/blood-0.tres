@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://bnuinnh142100"]
+
+[ext_resource type="Texture2D" uid="uid://cod7s1exbc4pf" path="res://assets/graphics/particles/blood-1.png" id="1_scv1a"]
+
+[resource]
+transparency = 1
+albedo_color = Color(0.67, 0, 0.21216662, 1)
+albedo_texture = ExtResource("1_scv1a")
+billboard_mode = 2
+grow_amount = 4.211
+distance_fade_mode = 1
+distance_fade_max_distance = 4.9

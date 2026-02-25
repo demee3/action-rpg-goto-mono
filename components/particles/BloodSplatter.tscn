@@ -1,0 +1,62 @@
+[gd_scene load_steps=11 format=3 uid="uid://da8bu6eusti1e"]
+
+[ext_resource type="Material" uid="uid://bnuinnh142100" path="res://components/particles/blood-0.tres" id="1_7bfks"]
+
+[sub_resource type="Curve" id="Curve_betie"]
+_limits = [0.0, 1.0, 0.01859504, 1.0]
+_data = [Vector2(0.01859504, 1), 0.0, 0.0, 0, 0, Vector2(0.5472384, 0.14396894), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_yactb"]
+curve = SubResource("Curve_betie")
+
+[sub_resource type="Gradient" id="Gradient_l1qch"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_sx0bm"]
+gradient = SubResource("Gradient_l1qch")
+
+[sub_resource type="Gradient" id="Gradient_vhsqr"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_2ntwb"]
+gradient = SubResource("Gradient_vhsqr")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bqs12"]
+angle_min = 1.0728835e-05
+angle_max = 1.0728835e-05
+spread = 33.44
+initial_velocity_min = 5.0
+initial_velocity_max = 5.0
+scale_min = 0.39999998
+scale_max = 1.4
+color = Color(1, 0, 0, 0.972549)
+color_ramp = SubResource("GradientTexture1D_2ntwb")
+color_initial_ramp = SubResource("GradientTexture1D_sx0bm")
+alpha_curve = SubResource("CurveTexture_yactb")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o156t"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_w7bdp"]
+material = SubResource("StandardMaterial3D_o156t")
+size = Vector2(1, 1)
+
+[node name="Node3D" type="GPUParticles3D"]
+material_override = ExtResource("1_7bfks")
+emitting = false
+amount = 35
+lifetime = 0.91
+one_shot = true
+preprocess = 0.19
+speed_scale = 1.8199999999999998
+explosiveness = 1.0
+randomness = 0.15
+fixed_fps = 47
+visibility_aabb = AABB(-4.02, -4, -4, 8, 8, 8)
+transform_align = 1
+process_material = SubResource("ParticleProcessMaterial_bqs12")
+draw_passes = 2
+draw_pass_1 = SubResource("PlaneMesh_w7bdp")
+draw_pass_2 = null

@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bs8ajs6nhqo4f"]
+
+[ext_resource type="Shader" uid="uid://dowmgdb4irqic" path="res://components/shaders/cel-shader-0.gdshader" id="1_n7i0b"]
+
+[resource]
+render_priority = -1
+shader = ExtResource("1_n7i0b")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/thickness = 0.19

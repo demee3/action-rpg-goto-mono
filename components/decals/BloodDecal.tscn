@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://0b2qywbm3vn0"]
+
+[ext_resource type="Texture2D" uid="uid://dy7j782t82fvm" path="res://assets/graphics/particles/blood-2.png" id="1_5ycfx"]
+[ext_resource type="Script" uid="uid://nuvhk8r17elk" path="res://components/decals/BloodDecal.cs" id="2_t84kt"]
+
+[node name="BloodDecal" type="Decal"]
+layers = 13
+size = Vector3(4, 4, 4)
+texture_albedo = ExtResource("1_5ycfx")
+modulate = Color(1, 0, 0, 1)
+upper_fade = 1.4270487
+lower_fade = 1.0090759
+script = ExtResource("2_t84kt")

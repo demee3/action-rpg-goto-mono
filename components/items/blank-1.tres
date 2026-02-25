@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://dan25eda8asrq"]
+
+[ext_resource type="Script" uid="uid://blw7cfgm5lgbd" path="res://components/items/ItemData.cs" id="1_s45mx"]
+
+[resource]
+script = ExtResource("1_s45mx")
+ItemName = "Справка 86у"
+LogMessage = "Документ, необходимый для согласования допуска"
+metadata/_custom_type_script = "uid://blw7cfgm5lgbd"

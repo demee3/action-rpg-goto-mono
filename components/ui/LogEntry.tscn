@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://btltmd7urd3vx"]
+
+[ext_resource type="FontFile" uid="uid://4m0twqcitd15" path="res://assets/graphics/fonts/AdventPro_Expanded-Regular.ttf" id="1_151lm"]
+[ext_resource type="Script" uid="uid://5psyr7s8xlg0" path="res://components/ui/LogEntry.cs" id="1_pb6rt"]
+
+[node name="LogEntry" type="Label"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.23333335, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.49803922)
+theme_override_fonts/font = ExtResource("1_151lm")
+text = "Получено: Гаввах"
+script = ExtResource("1_pb6rt")

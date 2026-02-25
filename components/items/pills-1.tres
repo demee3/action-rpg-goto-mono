@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3 uid="uid://dyn4kmyiq7qam"]
+
+[ext_resource type="Script" uid="uid://blw7cfgm5lgbd" path="res://components/items/ItemData.cs" id="1_kv7ks"]
+
+[resource]
+script = ExtResource("1_kv7ks")
+ItemName = "Пирацетам"
+LogMessage = "старые ноотропы"
+metadata/_custom_type_script = "uid://blw7cfgm5lgbd"

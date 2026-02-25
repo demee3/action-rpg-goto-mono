@@ -1,0 +1,93 @@
+[gd_scene load_steps=10 format=3 uid="uid://d03q274raf67f"]
+
+[ext_resource type="Script" uid="uid://hl5np4lx67u" path="res://components/weapons/Weapon.cs" id="1_e4xy8"]
+[ext_resource type="PackedScene" uid="uid://da8bu6eusti1e" path="res://components/particles/BloodSplatter.tscn" id="2_dpg25"]
+[ext_resource type="Material" uid="uid://bs8ajs6nhqo4f" path="res://components/shaders/cel-shader-material-0.tres" id="2_emvrv"]
+[ext_resource type="Shader" uid="uid://bs7ayvwen3ekp" path="res://components/shaders/laser.gdshader" id="3_7hmh6"]
+[ext_resource type="PackedScene" uid="uid://0b2qywbm3vn0" path="res://components/decals/BloodDecal.tscn" id="3_l6c1b"]
+[ext_resource type="Script" uid="uid://bkbysnwswhisr" path="res://components/weapons/weapon-components/LaserBeam.cs" id="3_qe1iv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7hmh6"]
+render_priority = 0
+shader = ExtResource("3_7hmh6")
+shader_parameter/color = Color(0.4964106, 0, 0, 1)
+shader_parameter/brightness = 16.0870007641325
+shader_parameter/invert_fade = false
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7hmh6"]
+lightmap_size_hint = Vector2i(4, 45)
+material = SubResource("ShaderMaterial_7hmh6")
+add_uv2 = true
+top_radius = 0.02
+bottom_radius = 0.02
+height = 8.236
+radial_segments = 33
+
+[sub_resource type="BoxMesh" id="BoxMesh_emvrv"]
+size = Vector3(0.33, 1.65, 0.69)
+
+[node name="Weapon" type="Node3D" node_paths=PackedStringArray("LaserBeam", "ShotRay")]
+transform = Transform3D(0.005, 0, 0, 0, 0.005, 0, 0, 0, 0.005, 0, 0, 0)
+script = ExtResource("1_e4xy8")
+FireRate = 0.011
+LaserBeam = NodePath("Muzzle/Node3D")
+ShotRay = NodePath("Muzzle/Node3D/RayCast3D")
+BloodEffect = ExtResource("2_dpg25")
+BloodDecalScene = ExtResource("3_l6c1b")
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(199.99997, 0, 0, 0, 199.99998, 0, 0, 0, 199.99997, -1.1920929e-07, -0.39999986, -2.3841858e-07)
+
+[node name="MuzzleFlash" type="OmniLight3D" parent="Muzzle"]
+transform = Transform3D(1.0000001, 0, 0, 0, -4.371139e-08, -1.0000001, 0, 1, -4.3711392e-08, 0, 0, 0)
+light_color = Color(1, 0.6027976, 0.3962897, 1)
+light_energy = 12.529
+light_indirect_energy = 16.0
+light_volumetric_fog_energy = 16.0
+light_size = 0.198
+light_specular = 9.295
+light_bake_mode = 1
+shadow_bias = 1.178
+shadow_blur = 0.0
+omni_range = 4.267
+omni_attenuation = 2.143
+omni_shadow_mode = 0
+
+[node name="Node3D" type="Node3D" parent="Muzzle"]
+transform = Transform3D(1, 0, 0, 0, 0.98768836, 0.15643448, 0, -0.15643448, 0.98768836, 0, 0, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Muzzle/Node3D"]
+transform = Transform3D(-0.030714678, 2.6597784e-09, -2.506059e-09, 2.6851623e-09, 0.030424317, 0, -2.6851625e-09, 0, 0.02866597, 0, -0.0038145885, -0.0006041715)
+target_position = Vector3(0, 10.995, 0)
+collision_mask = 13
+collide_with_areas = true
+debug_shape_custom_color = Color(1, 0, 0, 1)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Muzzle/Node3D"]
+transform = Transform3D(-1.0000001, 0, 0, 0, 0.16504766, -0.98628557, 0, 0.98628557, 0.16504766, 0, 0, 0)
+light_energy = 16.0
+light_indirect_energy = 10.916
+light_volumetric_fog_energy = 3.734
+light_specular = 5.104
+shadow_bias = 0.0
+distance_fade_enabled = true
+distance_fade_begin = 34.32
+distance_fade_shadow = 3859.97
+distance_fade_length = 2710.16
+spot_range = 26.3172
+spot_angle = 23.4057
+
+[node name="laser_beam" type="MeshInstance3D" parent="Muzzle/Node3D" node_paths=PackedStringArray("LaserRay")]
+transform = Transform3D(-0.014999999, 0, 0, 0, -0.015, 0, 0, 0, -0.014999999, 3.330669e-16, 0.065, 0)
+mesh = SubResource("CylinderMesh_7hmh6")
+skeleton = NodePath("../../..")
+script = ExtResource("3_qe1iv")
+LaserRay = NodePath("../RayCast3D")
+
+[node name="Mesh2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9999999, -4.6670325e-15, 1.4210855e-14, 2.4383948e-15, 1, 5.3290705e-15, -1.4210855e-14, 0, 0.9999999, -1.1102228e-14, 9.69352e-22, -2.220446e-14)
+material_override = ExtResource("2_emvrv")
+mesh = SubResource("BoxMesh_emvrv")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_emvrv")
